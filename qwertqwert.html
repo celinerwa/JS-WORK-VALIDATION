@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>String & Format Verifier</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+    }
+
+    .container {
+        background: #ffffff;
+        padding: 25px;
+        width: 450px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #2c5364;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+        color: #333;
+    }
+
+    .input-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 5px;
+    }
+
+    input {
+        flex: 1;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        background-color: #6c5ce7;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #4834d4;
+    }
+
+    .success {
+        color: #00b894;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    .error {
+        color: #d63031;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    .info {
+        color: #0984e3;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>String & Format Verifier</h2>
+
+    <!-- a) Verify Email -->
+    <label>a) Verify Email Address:</label>
+    <div class="input-group">
+        <input type="text" id="email" placeholder="mugabo@mail.com">
+        <button onclick="checkEmail()">Verify</button>
+    </div>
+    <div id="emailResult"></div>
+
+    <!-- b) Verify Phone -->
+    <label>b) Verify Phone Number (078-456-7890):</label>
+    <div class="input-group">
+        <input type="text" id="phone" placeholder="078-456-7890">
+        <button onclick="checkPhone()">Verify</button>
+    </div>
+    <div id="phoneResult"></div>
+
+    <!-- c) Verify Numbers Only -->
+    <label>c) Verify Numbers Only:</label>
+    <div class="input-group">
+        <input type="text" id="numbersOnly" placeholder="123456">
+        <button onclick="checkNumbers()">Verify</button>
+    </div>
+    <div id="numbersResult"></div>
+
+    <!-- d) Verify Alphabets Only -->
+    <label>d) Verify Alphabets Only:</label>
+    <div class="input-group">
+        <input type="text" id="alphabetsOnly" placeholder="abcdef">
+        <button onclick="checkAlphabets()">Verify</button>
+    </div>
+    <div id="alphabetsResult"></div>
+
+    <!-- e) Remove Whitespace -->
+    <label>e) Remove All Whitespace:</label>
+    <div class="input-group">
+        <input type="text" id="whitespace" placeholder="type text here">
+        <button onclick="removeWhitespace()">Verify</button>
+    </div>
+    <div id="whitespaceResult"></div>
+
+    <!-- f) Count Vowels -->
+    <label>f) Count Vowels:</label>
+    <div class="input-group">
+        <input type="text" id="vowels" placeholder="education">
+        <button onclick="countVowels()">Verify</button>
+    </div>
+    <div id="vowelResult"></div>
+
+    <!-- g) Extract Digits -->
+    <label>g) Extract All Digits From String:</label>
+    <div class="input-group">
+        <input type="text" id="extractDigits" placeholder="abc123xyz45">
+        <button onclick="extractDigits()">Verify</button>
+    </div>
+    <div id="extractResult"></div>
+
+</div>
+
+<script>
+function checkEmail() {
+    const email = document.getElementById("email").value;
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    document.getElementById("emailResult").innerHTML = 
+        regex.test(email) 
+        ? "<div class='success'>✔ Email format is correct.</div>" 
+        : "<div class='error'>✖ Invalid email. Use format like mugabo@mail.com</div>";
+}
+
+function checkPhone() {
+    const phone = document.getElementById("phone").value;
+    const regex = /^\d{3}-\d{3}-\d{4}$/;
+    document.getElementById("phoneResult").innerHTML = 
+        regex.test(phone)
+        ? "<div class='success'>✔ Phone number format is correct.</div>"
+        : "<div class='error'>✖ Invalid phone. Use format 078-456-7890</div>";
+}
+
+function checkNumbers() {
+    const value = document.getElementById("numbersOnly").value;
+    const regex = /^\d+$/;
+    document.getElementById("numbersResult").innerHTML = 
+        regex.test(value)
+        ? "<div class='success'>✔ String contains only numbers.</div>"
+        : "<div class='error'>✖ String contains non-numeric characters.</div>";
+}
+
+function checkAlphabets() {
+    const value = document.getElementById("alphabetsOnly").value;
+    const regex = /^[A-Za-z]+$/;
+    document.getElementById("alphabetsResult").innerHTML = 
+        regex.test(value)
+        ? "<div class='success'>✔ String contains only alphabets.</div>"
+        : "<div class='error'>✖ String contains non-letter characters.</div>";
+}
+
+function removeWhitespace() {
+    const value = document.getElementById("whitespace").value;
+    const noSpace = value.replace(/\s+/g, '');
+    document.getElementById("whitespaceResult").innerHTML = 
+        "<div class='info'>Result after removing spaces: " + noSpace + "</div>";
+}
+
+function countVowels() {
+    const value = document.getElementById("vowels").value;
+    const matches = value.match(/[aeiouAEIOU]/g);
+    const count = matches ? matches.length : 0;
+    document.getElementById("vowelResult").innerHTML = 
+        "<div class='info'>Total vowels found: " + count + "</div>";
+}
+
+function extractDigits() {
+    const value = document.getElementById("extractDigits").value;
+    const digits = value.match(/\d+/g);
+    const result = digits ? digits.join('') : '';
+    document.getElementById("extractResult").innerHTML = 
+        "<div class='info'>Extracted digits: " + result + "</div>";
+}
+</script>
+
+</body>
+</html>
